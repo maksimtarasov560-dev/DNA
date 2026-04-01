@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>ДНК – Гены – Хромосомы</title>
+
+<style>
+body {
+    margin:0;
+    font-family: Arial, sans-serif;
+
+    background: url("https://rwnews.ru/wp-content/uploads/2022/08/1660026180_Biotehnologi-Delfta-vstroili-geny-myshc-cheloveka-v-DNK-pekarskih-drozhzheiy.jpg") no-repeat center center fixed;
+    background-size: cover;
+
+    color:#fff;
+    text-align:center;
+}
+
+/* затемнение */
+body::before {
+    content:"";
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background: rgba(0,0,0,0.35);
+    z-index:-1;
+}
+
+/* заголовок */
+h1 {
+    margin-top:20px;
+    text-shadow: 0 0 15px #00ffcc;
+}
+
+/* контейнер */
+.container {
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    margin-top:40px;
+}
+
+/* карточки */
+.card {
+    padding:20px;
+    border-radius:15px;
+    border:2px solid #00ffcc;
+    background: rgba(0,0,0,0.6);
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow: 0 0 15px #00ffcc;
+}
+
+.card:hover {
+    transform:scale(1.08);
+    box-shadow: 0 0 25px #00ffcc;
+}
+
+/* блоки */
+.box {
+    max-width:900px;
+    margin:20px auto;
+    padding:20px;
+    border-radius:15px;
+    border:2px solid #00ffcc;
+    background: rgba(0,0,0,0.6);
+    text-align:left;
+    box-shadow: 0 0 20px #00ffcc;
+}
+
+/* кнопки */
+button {
+    margin:10px;
+    padding:10px 20px;
+    border:none;
+    border-radius:10px;
+    background:#00ffcc;
+    color:black;
+    font-weight:bold;
+    cursor:pointer;
+    box-shadow: 0 0 15px #00ffcc;
+}
+
+button:hover {
+    transform:scale(1.05);
+}
+
+input[type="checkbox"] {
+    accent-color: #00ffcc;
+}
+
+.hidden {display:none;}
+
+h2 {
+    text-shadow: 0 0 10px #00ffcc;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>🧬 ДНК – ГЕНЫ – ХРОМОСОМЫ</h1>
+<p>Выберите тему и выполните задания</p>
+
+<!-- группы -->
+<div id="groups" class="container">
+    <div class="card" onclick="openGroup('dna')">ДНК</div>
+    <div class="card" onclick="openGroup('genes')">Гены</div>
+    <div class="card" onclick="openGroup('chrom')">Хромосомы</div>
+</div>
+
+<!-- теория -->
+<div id="theory" class="box hidden"></div>
+
+<!-- подгруппы -->
+<div id="subgroups" class="hidden">
+    <h2>Выберите подгруппу</h2>
+    <div class="container">
+        <div class="card" onclick="openTask('A')">A</div>
+        <div class="card" onclick="openTask('B')">B</div>
+        <div class="card" onclick="openTask('C')">C</div>
+    </div>
+</div>
+
+<!-- общее -->
+<div id="common" class="box hidden">
+<h2>📌 Общие задания</h2>
+
+<label><input type="checkbox"> Дать определение</label><br>
+<label><input type="checkbox"> Описать строение</label><br>
+<label><input type="checkbox"> Объяснить функцию</label><br>
+<label><input type="checkbox"> Объяснить связь ДНК → ген → хромосома → признак</label>
+
+</div>
+
+<!-- задания -->
+<div id="task" class="box hidden"></div>
+
+<button onclick="back()">Назад</button>
+
+<script>
+
+let currentGroup = "";
+
+function openGroup(group){
+    currentGroup = group;
+    document.getElementById("groups").classList.add("hidden");
+    document.getElementById("subgroups").classList.remove("hidden");
+    document.getElementById("common").classList.remove("hidden");
+
+    let theory = "";
+
+    if(group==="dna"){
+        theory = `
+        <h2>🧬 Теория: ДНК</h2>
+        <p><b>ДНК</b> — хранит генетическую информацию.</p>
+        <p>Состоит из нуклеотидов (А, Т, Г, Ц).</p>
+        <p>Двойная спираль, комплементарность.</p>`;
+    }
+
+    if(group==="genes"){
+        theory = `
+        <h2>🧠 Теория: Гены</h2>
+        <p>Ген — участок ДНК.</p>
+        <p>Кодирует белок.</p>
+        <p>Определяет признаки.</p>`;
+    }
+
+    if(group==="chrom"){
+        theory = `
+        <h2>🧬 Теория: Хромосомы</h2>
+        <p>Упаковка ДНК.</p>
+        <p>46 у человека.</p>
+        <p>Находятся в ядре.</p>`;
+    }
+
+    document.getElementById("theory").innerHTML = theory;
+    document.getElementById("theory").classList.remove("hidden");
+}
+
+function openTask(type){
+    document.getElementById("subgroups").classList.add("hidden");
+    document.getElementById("task").classList.remove("hidden");
+
+    let content = "";
+
+    if(currentGroup==="dna"){
+        content = `<h3>ДНК (${type})</h3>
+        <p>1. Как изменение нуклеотидов влияет на белок?</p>
+        <p>2. Что будет при ошибке репликации?</p>`;
+    }
+
+    if(currentGroup==="genes"){
+        content = `<h3>Гены (${type})</h3>
+        <p>1. Как ген управляет признаком?</p>
+        <p>2. Что происходит при мутации?</p>`;
+    }
+
+    if(currentGroup==="chrom"){
+        content = `<h3>Хромосомы (${type})</h3>
+        <p>1. Почему изменение числа опасно?</p>
+        <p>2. Что будет при нарушении деления?</p>`;
+    }
+
+    document.getElementById("task").innerHTML = content;
+}
+
+function back(){
+    location.reload();
+}
+
+</script>
+
+</body>
+</html>
